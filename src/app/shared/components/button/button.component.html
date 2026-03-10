@@ -1,0 +1,9 @@
+<button
+  [class.btn-outline]="fill === 'outline'"
+  [class.btn-clear]="fill === 'clear'"
+  [class.btn-danger]="color === 'danger'"
+  [class.btn-disabled]="disabled"
+  type="button"
+>
+  <ng-content></ng-content>
+</button>
