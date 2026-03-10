@@ -1,0 +1,35 @@
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild
+} from "@angular/core";
+
+export type InputValue = string | number
+
+@Component({
+  selector: 'app-input',
+  templateUrl: './input.component.html',
+  styleUrls: ['./input.component.scss']
+})
+export class InputComponent implements AfterViewInit {
+  @ViewChild('inputRef') inputRef!: ElementRef<HTMLInputElement>;
+  @Input() type: 'text' | 'password' | 'number' | 'datetime-local' = 'text';
+  @Input() placeholder: string = '';
+  @Input() value: InputValue = '';
+  @Input() attributes: { [key: string ]: string | number } = {};
+  @Output() changed = new EventEmitter<InputValue>();
+
+  ngAfterViewInit() {
+    Object.keys(this.attributes).forEach(key =>
+      this.inputRef.nativeElement.setAttribute(key, `${this.attributes[key]}`)
+    );
+  }
+
+  onInput() {
+    this.changed.emit(this.inputRef.nativeElement.value);
+  }
+}

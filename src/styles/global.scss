@@ -96,3 +96,18 @@ app-button {
     }
   }
 }
+
+app-input {
+  input {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    outline: none;
+    background-color: var(--app-field-background);
+    color: var(--app-field-text);
+    padding: 0 32px;
+    font-size: 16px;
+    border-radius: 64px;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+  }
+}

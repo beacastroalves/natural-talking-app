@@ -5,7 +5,6 @@ import { Component, Input } from "@angular/core";
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.scss']
 })
-
 export class ButtonComponent {
   @Input() fill: 'solid' | 'outline' | 'clear' = 'solid';
   @Input() color: 'primary' | 'danger' = 'primary';

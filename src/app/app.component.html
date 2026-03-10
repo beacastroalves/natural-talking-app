@@ -1,18 +1,75 @@
-<div class="container">
-  <app-button>Login</app-button>
-  <app-button fill="outline">New class</app-button>
-  <app-button fill="clear">Edit</app-button>
-  <app-button color="danger">Delete</app-button>
-</div>
-<div class="container">
-  <app-button [disabled]="true">Login</app-button>
-  <app-button fill="outline" [disabled]="true">New class</app-button>
-  <app-button fill="clear" [disabled]="true">Edit</app-button>
-  <app-button color="danger" [disabled]="true">Delete</app-button>
-</div>
+<div class="components">
+  <div class="component">
+    <div class="title">Buttons - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <app-button>Login</app-button>
+        <app-button fill="outline">New class</app-button>
+        <app-button fill="clear">Edit</app-button>
+        <app-button color="danger">Delete</app-button>
+      </div>
+      <div class="example">
+        <app-button [disabled]="true">Login</app-button>
+        <app-button fill="outline" [disabled]="true">New class</app-button>
+        <app-button fill="clear" [disabled]="true">Edit</app-button>
+        <app-button color="danger" [disabled]="true">Delete</app-button>
+      </div>
 
-<div class="container">
-  <app-button fill="outline">No</app-button>
-  <app-button expand='block'>Yes</app-button>
+      <div class="example">
+        <app-button fill="outline" expand='block'>No</app-button>
+        <app-button expand='block'>Yes</app-button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="component">
+    <div class="title">Input - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <input type="text" placeholder="Your name">
+        <input type="password" placeholder="Your password">
+        <input type="number" placeholder="Total hours">
+        <input type="datetime-local">
+      </div>
+      <div class="example">
+        <app-input type="text" placeholder="Your name"></app-input>
+        <app-input type="password" placeholder="Your password"></app-input>
+        <app-input type="number" placeholder="Total hours"></app-input>
+        <app-input type="datetime-local"></app-input>
+      </div>
+      <div class="example">
+        <input type="text" placeholder="Your name" value="John Doe">
+        <input type="password" placeholder="Your password" value="secret">
+        <input type="number" placeholder="Total hours" value="30">
+        <input type="datetime-local" value="2026-08-10T12:00">
+      </div>
+      <div class="example">
+        <app-input type="text" placeholder="Your name" value="John Doe"></app-input>
+        <app-input type="password" placeholder="Your password" value="secret"></app-input>
+        <app-input type="number" placeholder="Total hours" value="30"></app-input>
+        <app-input type="datetime-local" value="2026-08-10T12:00"></app-input>
+      </div>
+      <div class="example">
+        <input type="text" placeholder="Your name">
+        <input type="password" placeholder="Your password">
+        <input type="number" placeholder="Total hours">
+        <input type="datetime-local">
+      </div>
+      <div class="example">
+        <app-input type="text" placeholder="Your name" (changed)="onChanged($event)"></app-input>
+        <app-input type="password" placeholder="Your password"></app-input>
+        <app-input type="number" placeholder="Total hours" [attributes]="fieldTotalHoursAttributes"></app-input>
+        <app-input type="datetime-local"></app-input>
+      </div>
+      <div class="example">
+        <app-input
+          *ngFor="let myField of myFields"
+          [type]="myField.type"
+          [placeholder]="myField.placeholder"
+          [value]="myField.value"
+          [attributes]="myField.attributes"
+        ></app-input>
+      </div>
+    </div>
+  </div>
 </div>
-
