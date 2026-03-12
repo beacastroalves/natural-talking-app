@@ -21,27 +21,14 @@
       </div>
     </div>
   </div>
-  
   <div class="component">
     <div class="title">Input - Examples</div>
     <div class="examples">
-      <div class="example">
-        <input type="text" placeholder="Your name">
-        <input type="password" placeholder="Your password">
-        <input type="number" placeholder="Total hours">
-        <input type="datetime-local">
-      </div>
       <div class="example">
         <app-input type="text" placeholder="Your name"></app-input>
         <app-input type="password" placeholder="Your password"></app-input>
         <app-input type="number" placeholder="Total hours"></app-input>
         <app-input type="datetime-local"></app-input>
-      </div>
-      <div class="example">
-        <input type="text" placeholder="Your name" value="John Doe">
-        <input type="password" placeholder="Your password" value="secret">
-        <input type="number" placeholder="Total hours" value="30">
-        <input type="datetime-local" value="2026-08-10T12:00">
       </div>
       <div class="example">
         <app-input type="text" placeholder="Your name" value="John Doe"></app-input>
@@ -50,13 +37,7 @@
         <app-input type="datetime-local" value="2026-08-10T12:00"></app-input>
       </div>
       <div class="example">
-        <input type="text" placeholder="Your name">
-        <input type="password" placeholder="Your password">
-        <input type="number" placeholder="Total hours">
-        <input type="datetime-local">
-      </div>
-      <div class="example">
-        <app-input type="text" placeholder="Your name" (changed)="onChanged($event)"></app-input>
+        <app-input type="text" placeholder="Your name" (changed)="onInputChanged($event)"></app-input>
         <app-input type="password" placeholder="Your password"></app-input>
         <app-input type="number" placeholder="Total hours" [attributes]="fieldTotalHoursAttributes"></app-input>
         <app-input type="datetime-local"></app-input>
@@ -69,6 +50,38 @@
           [value]="myField.value"
           [attributes]="myField.attributes"
         ></app-input>
+      </div>
+    </div>
+  </div>
+    <div class="component">
+    <div class="title">Select - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <select>
+          <option>Pineapple</option>
+          <option>Apple</option>
+          <option>Strawberry</option>
+          <option>Grape</option>
+          <option>Kiwi</option>
+        </select>
+        <select>
+          <option
+            *ngFor="let myOption of myOptions; let i = index"
+          >
+            {{ i + 1 }} - {{ myOption.text }}
+          </option>
+        </select>
+      </div>
+      <div class="example">
+        <app-select [items]="myOptions2"></app-select>
+        <app-select [items]="myOptions3"></app-select>
+      </div>
+      <div class="example">
+        <app-select [items]="myOptions2" selected="student01" (changed)="onSelectOneChanged($event)"></app-select>
+        <app-select [items]="myOptions3" selected="student03" (changed)="onSelectTwoChanged($event)"></app-select>
+      </div>
+      <div class="example">
+        <app-select [items]="studentsConverted" (changed)="onStudentChanged($event)"></app-select>
       </div>
     </div>
   </div>

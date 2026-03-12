@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { min } from 'rxjs';
 import { InputValue } from './shared/components/input/input.component';
+import { SelectItem } from './shared/components/select/select.component';
 
 @Component({
   selector: 'app-root',
@@ -46,7 +47,88 @@ export class AppComponent {
     }
   ];
 
-  onChanged(value: InputValue) {
+   myOptions: SelectItem[] = [
+    {
+      id: 'student01',
+      text: 'Beatriz Castro'
+    },
+    {
+      id: 'student02',
+      text: 'Derick Florencio'
+    },
+    {
+      id: 'student03',
+      text: 'Jon Doe'
+    },
+    {
+      id: 'student04',
+      text: 'Jane Doe'
+    },
+  ]
+
+  myOptions2: SelectItem[] = [
+    {
+      id: 'student01',
+      text: 'Beatriz Castro'
+    },
+    {
+      id: 'student02',
+      text: 'Derick Florencio'
+    }
+  ]
+
+  myOptions3: SelectItem[] = [
+    {
+      id: 'student03',
+      text: 'Jon Doe'
+    },
+    {
+      id: 'student04',
+      text: 'Jane Doe'
+    },
+  ]
+
+  students = [
+    {
+      id: 'student01',
+      name: 'Beatriz Castro',
+      totalHours: 100
+    },
+    {
+      id: 'student02',
+      name: 'Derick Felix',
+      totalHours: 800
+    }
+  ]
+
+  studentsConverted: SelectItem[] = this.students.map(student => {
+    return {
+      id: student.id,
+      text: student.name
+    };
+  });
+
+  // Enxugando o código com desestruturação
+  // studentsConverted: SelectItem[] = this.students.map(({ id, name }) =>
+  //   ({ id, text: name })
+  // );
+
+  onInputChanged(value: InputValue) {
     console.log(value)
+  }
+
+  onSelectOneChanged(id: string) {
+    console.log('From select one: ', id);
+  }
+
+  onSelectTwoChanged(id: string) {
+    console.log('From select two: ',id);
+  }
+
+  onStudentChanged(id: string) {
+    // const studentFound = this.students.find(student => student.id === id);
+    // console.log(`The total hours of ${studentFound?.name} student is ${studentFound?.totalHours} hours`);
+    const studentFound = this.students.findIndex(student => student.id === id);
+    console.log(`The total hours of the student before ${this.students[studentFound]?.name} is ${this.students[studentFound - 1]?.totalHours} hours`);
   }
 }

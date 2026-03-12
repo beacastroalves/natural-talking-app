@@ -1,0 +1,6 @@
+<select (input)="onSelectInput()" #selectRef>
+  <option value="">Select one</option>
+  <option *ngFor="let item of items; let i = index" [value]="item.id">
+    {{ i + 1 }} - {{ item.text }}
+  </option>
+</select>

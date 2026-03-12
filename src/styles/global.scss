@@ -109,5 +109,71 @@ app-input {
     font-size: 16px;
     border-radius: 64px;
     box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+
+    &:focus {
+      outline: 2px solid var(--app-color-primary);
+    }
   }
+}
+
+app-select {
+  select {
+    appearance: base-select;
+    border: 1px solid var(--app-color-medium);
+    padding: 12px 24px;
+    border-radius: 16px;
+    min-height: 48px;
+    width: 100%;
+    min-width: 300px;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+
+    option {
+      padding: 8px 0;
+      border-top: 1px solid transparent;
+      border-bottom: 1px solid transparent;
+      font-weight: normal;
+
+      &:checked {
+        color: var(--app-color-primary);
+        font-weight: 600;
+      }
+
+      &::checkmark {
+        order: 0;
+        content: '✓';
+        margin-left: 8px;
+        color: var(--app-color-primary);
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    &:open, &:focus, &:active {
+      border-color: var(--app-color-primary);
+      outline: 2px solid var(--app-color-primary);
+    }
+
+    &::picker-icon {
+      color: var(--app-field-text);
+      transition: rotate 0.5s;
+    }
+
+    &:open::picker-icon {
+      rotate: 180deg;
+      color: var(--app-color-primary);
+    }
+  }
+
+  ::picker(select) {
+    appearance: base-select;
+    border: none;
+    margin: 8px 0;
+    box-shadow: 2px 20px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
 }

@@ -8,7 +8,7 @@ import {
   ViewChild
 } from "@angular/core";
 
-export type InputValue = string | number
+export type InputValue = string | number;
 
 @Component({
   selector: 'app-input',
