@@ -154,7 +154,7 @@ app-select {
     }
 
     &:open, &:focus, &:active {
-      border-color: var(--app-color-primary);
+      border-color: transparent;
       outline: 2px solid var(--app-color-primary);
     }
 

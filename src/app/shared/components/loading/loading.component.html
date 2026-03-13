@@ -1,0 +1,9 @@
+<div *ngIf="visibility$ | async" class="loading">
+  <div class="backdrop"></div>
+  <div class="loading-wrapper">
+    <div class="loading-spinner">
+      <div *ngFor="let item of [0, 1, 2, 3, 4, 5, 6, 7]" class="spinner-item"></div>
+    </div>
+    <div class="loading-content">Loading...</div>
+  </div>
+</div>

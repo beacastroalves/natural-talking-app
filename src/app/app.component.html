@@ -53,7 +53,7 @@
       </div>
     </div>
   </div>
-    <div class="component">
+  <div class="component">
     <div class="title">Select - Examples</div>
     <div class="examples">
       <div class="example">
@@ -82,6 +82,16 @@
       </div>
       <div class="example">
         <app-select [items]="studentsConverted" (changed)="onStudentChanged($event)"></app-select>
+      </div>
+    </div>
+  </div>
+
+  <div class="component">
+    <div class="title">Loading - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <app-button (click)="onClickToLoading()">Show Loading</app-button>
+        <app-loading></app-loading>
       </div>
     </div>
   </div>

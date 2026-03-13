@@ -1,0 +1,73 @@
+@mixin spinner-item($opacity, $rotation, $offset) {
+  opacity: $opacity;
+  transform: translate(-50%, -50%) rotate($rotation) translateY(-$offset);
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0, 0.75);
+    z-index: 1;
+  }
+
+  .loading-wrapper {
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 2;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-radius: 64px;
+    box-shadow: 2px 20px 50px -12px rgba(0, 0, 0, 0.4);
+
+    .loading-spinner {
+      width: 24px;
+      min-width: 24px;
+      height: 24px;
+      position: relative;
+      animation: spin 0.875s steps(8) infinite;
+
+      .spinner-item {
+        width: 4px;
+        height: 4px;
+        background-color: #000000;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border-radius: 50%;
+
+        &:nth-child(1) { @include spinner-item(1, 0deg, 8px); }
+        &:nth-child(2) { @include spinner-item(0.875, 45deg, 8px); }
+        &:nth-child(3) { @include spinner-item(0.75, 90deg, 8px); }
+        &:nth-child(4) { @include spinner-item(0.625, 135deg, 8px); }
+        &:nth-child(5) { @include spinner-item(0.5, 180deg, 8px); }
+        &:nth-child(6) { @include spinner-item(0.375, 225deg, 8px); }
+        &:nth-child(7) { @include spinner-item(0.25, 270deg, 8px); }
+        &:nth-child(8) { @include spinner-item(0.125, 315deg, 8px); }
+      }
+    }
+
+    .loading-content {
+      font-weight: 600;
+      font-size: 18px;
+    }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

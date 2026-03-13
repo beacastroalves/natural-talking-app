@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { min } from 'rxjs';
+import { Component, Injectable } from '@angular/core';
 import { InputValue } from './shared/components/input/input.component';
 import { SelectItem } from './shared/components/select/select.component';
+import { LoadingControler } from './shared/components/loading/loading.controller';
 
 @Component({
   selector: 'app-root',
@@ -113,6 +113,8 @@ export class AppComponent {
   //   ({ id, text: name })
   // );
 
+  constructor(private loadingCtrl: LoadingControler) {}
+
   onInputChanged(value: InputValue) {
     console.log(value)
   }
@@ -130,5 +132,12 @@ export class AppComponent {
     // console.log(`The total hours of ${studentFound?.name} student is ${studentFound?.totalHours} hours`);
     const studentFound = this.students.findIndex(student => student.id === id);
     console.log(`The total hours of the student before ${this.students[studentFound]?.name} is ${this.students[studentFound - 1]?.totalHours} hours`);
+  }
+
+  onClickToLoading() {
+    this.loadingCtrl.show();
+    setTimeout(()=> {
+      this.loadingCtrl.hide();
+    }, 2000);
   }
 }
