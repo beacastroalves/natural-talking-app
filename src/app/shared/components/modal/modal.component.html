@@ -1,0 +1,14 @@
+<div *ngIf="(options$ | async) as options" class="modal">
+  <div class="backdrop" (click)="dismiss()"></div>
+  <div class="modal-wrapper">
+    <div class="modal-header">
+      {{ options.header }}
+    </div>
+    <div class="modal-content">
+      {{ options.message }}
+    </div>
+    <div class="modal-actions">
+      <app-button *ngFor="let button of options.buttons" fill="outline" (click)="dismiss()">{{ button }}</app-button>
+    </div>
+  </div>
+</div>

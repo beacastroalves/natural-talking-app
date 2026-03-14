@@ -1,7 +1,8 @@
 import { Component, Injectable } from '@angular/core';
 import { InputValue } from './shared/components/input/input.component';
 import { SelectItem } from './shared/components/select/select.component';
-import { LoadingControler } from './shared/components/loading/loading.controller';
+import { LoadingController } from './shared/components/loading/loading.controller';
+import { ModalController } from './shared/components/modal/modal.controller';
 
 @Component({
   selector: 'app-root',
@@ -113,7 +114,10 @@ export class AppComponent {
   //   ({ id, text: name })
   // );
 
-  constructor(private loadingCtrl: LoadingControler) {}
+  constructor(
+    private loadingCtrl: LoadingController,
+    private modalCtrl: ModalController
+  ) {}
 
   onInputChanged(value: InputValue) {
     console.log(value)
@@ -136,8 +140,31 @@ export class AppComponent {
 
   onClickToLoading() {
     this.loadingCtrl.show();
-    setTimeout(()=> {
+    setTimeout(() => {
       this.loadingCtrl.hide();
     }, 2000);
+  }
+
+  onClickToLoadingError() {
+    this.loadingCtrl.show();
+    setTimeout(() => {
+      this.loadingCtrl.error(new Error('Please try again later'));
+    }, 2000);
+  }
+
+  onClickToModal() {
+    this.modalCtrl.present({
+      header: 'This is the modal one',
+      message: 'This is the message of modal one',
+      buttons: ['Ok']
+    });
+  }
+
+  onClickToModal2() {
+    this.modalCtrl.present({
+      header: 'This is the modal two',
+      message: 'This is the message of modal two',
+      buttons: ['Cancel', 'Ok']
+    });
   }
 }

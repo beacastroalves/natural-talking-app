@@ -91,7 +91,19 @@
     <div class="examples">
       <div class="example">
         <app-button (click)="onClickToLoading()">Show Loading</app-button>
+        <app-button (click)="onClickToLoadingError()">Show Loading Error</app-button>
         <app-loading></app-loading>
+      </div>
+    </div>
+  </div>
+
+  <div class="component">
+    <div class="title">Modal - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <app-button (click)="onClickToModal()">Show Modal</app-button>
+        <app-button (click)="onClickToModal2()">Show Modal 2</app-button>
+        <app-modal></app-modal>
       </div>
     </div>
   </div>

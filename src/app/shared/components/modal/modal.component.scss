@@ -1,0 +1,43 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0, 0.75);
+    z-index: 1;
+  }
+
+  .modal-wrapper {
+    max-width: 440px;
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 2;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 16px;
+    box-shadow: 2px 20px 50px -12px rgba(0, 0, 0, 0.4);
+    font-size: 18px;
+
+    .modal-header {
+      font-weight: 600;
+    }
+
+    .modal-content {
+      color: var(--app-color-medium);
+      width: 100%;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      align-self: flex-end;
+    }
+  }
+}

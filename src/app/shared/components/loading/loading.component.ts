@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { LoadingControler } from "./loading.controller";
+import { LoadingController } from "./loading.controller";
 
 @Component({
   selector: 'app-loading',
@@ -9,5 +9,5 @@ import { LoadingControler } from "./loading.controller";
 export class LoadingComponent {
   visibility$ = this.loadingCtrl.visibility$;
 
-  constructor(private loadingCtrl: LoadingControler) { }
+  constructor(private loadingCtrl: LoadingController) { }
 }
