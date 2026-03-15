@@ -1,10 +1,16 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 
+export interface ModalButton {
+  text: string;
+  role?: 'cancel' | 'destructive';
+  handler?: () => void;
+}
+
 interface ModalOptions {
   header: string;
   message: string;
-  buttons: string[];
+  buttons: (ModalButton | string)[];
 }
 
 @Injectable({ providedIn: 'root' })

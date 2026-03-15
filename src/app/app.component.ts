@@ -167,4 +167,30 @@ export class AppComponent {
       buttons: ['Cancel', 'Ok']
     });
   }
+
+  onClickToModal3() {
+    this.modalCtrl.present({
+      header: 'Save changes',
+      message: 'Do you want to save these changes?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        },
+        {
+          text: 'Save',
+          handler: () => {
+            console.log('Save was clicked');
+          }
+        },
+        {
+          text: 'Delete',
+          role: 'destructive',
+          handler: () => {
+            console.log('Delete was clicked');
+          }
+        }
+      ]
+    });
+  }
 }

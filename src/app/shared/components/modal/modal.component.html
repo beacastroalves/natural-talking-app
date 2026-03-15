@@ -8,7 +8,24 @@
       {{ options.message }}
     </div>
     <div class="modal-actions">
-      <app-button *ngFor="let button of options.buttons" fill="outline" (click)="dismiss()">{{ button }}</app-button>
+      <ng-container *ngFor="let button of options.buttons">
+          <!-- [fill]="object.role === 'cancel' ? 'clear' : (object.role === 'destructive' ? 'solid' : 'outline')" -->
+        <app-button
+          *ngIf="getObjectOrNull(button) as object"
+          [fill]="object.role === 'cancel' ? 'clear' : 'outline'"
+          [color]="object.role === 'destructive' ? 'danger' : 'primary'"
+          (click)="dismiss(object)"
+        >
+          {{ object.text }}
+        </app-button>
+        <app-button
+          *ngIf="!getObjectOrNull(button)"
+          fill="outline"
+          (click)="dismiss()"
+        >
+          {{ button }}
+        </app-button>
+      </ng-container>
     </div>
   </div>
 </div>

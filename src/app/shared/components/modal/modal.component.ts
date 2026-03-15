@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { ModalController } from "./modal.controller";
+import { ModalButton, ModalController } from "./modal.controller";
 
 @Component({
   selector: 'app-modal',
@@ -11,7 +11,15 @@ export class ModalComponent {
 
   constructor(private modalCtrl: ModalController) { }
 
-  dismiss() {
+  dismiss(button?: ModalButton) {
+    if (button?.handler) {
+      button.handler();
+    }
+
     this.modalCtrl.dismiss();
+  }
+
+  getObjectOrNull(button: string | ModalButton): ModalButton | null {
+    return typeof button === 'object' ? button : null;
   }
 }
