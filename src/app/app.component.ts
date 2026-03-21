@@ -193,4 +193,104 @@ export class AppComponent {
       ]
     });
   }
+
+  onClickToModalStudent(isEdit?: boolean) {
+    this.modalCtrl.present({
+      header: `${isEdit ? 'Edit' : 'New'} student`,
+      inputs: [
+        {
+          type: 'text',
+          placeholder: 'Username',
+          value: isEdit ? 'bea' : '',
+        },
+        {
+          type: 'password',
+          placeholder: 'Password',
+          value: isEdit ? 'secret' : '',
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        },
+        {
+          text: isEdit ? 'Save' : 'Create',
+          handler: () => {
+            console.log('Create fruit');
+          }
+        }
+      ]
+    });
+  }
+
+  onClickToModalStudentInfo() {
+    this.modalCtrl.present({
+      header: 'Edit student info',
+      subHeader: 'user01',
+      inputs: [
+        {
+          type: 'text',
+          placeholder: 'Name',
+        },
+        {
+          type: 'number',
+          placeholder: 'Initial',
+          label: 'Progress (hours)',
+          isHalf: true,
+        },
+        {
+          type: 'number',
+          placeholder: 'Total',
+          isHalf: true,
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        },
+        {
+          text: 'Save',
+          handler: () => {
+            console.log('Create fruit');
+          }
+        }
+      ]
+    });
+  }
+
+  onClickToModalClass(isEdit?: boolean) {
+    this.modalCtrl.present({
+      header: isEdit ? 'Edit class' : 'New class',
+      inputs: [
+        {
+          type: 'text',
+          placeholder: 'Title',
+          value: isEdit ? 'American vs British accent' : '',
+        },
+        {
+          type: 'datetime-local',
+          value: isEdit ? '2026-03-01T12:00' : '',
+        },
+        {
+          type: 'text',
+          placeholder: 'Meet code',
+          value: isEdit ? 'g2da-0234-abcd' : '',
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        },
+        {
+          text: isEdit ? 'Save' : 'Create',
+          handler: () => {
+            console.log('Saved sucess')
+          }
+        }
+      ]
+    })
+  }
 }

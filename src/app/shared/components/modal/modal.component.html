@@ -2,10 +2,32 @@
   <div class="backdrop" (click)="dismiss()"></div>
   <div class="modal-wrapper">
     <div class="modal-header">
-      {{ options.header }}
+      <span>
+        {{ options.header }}
+      </span>
+      <span *ngIf="options.subHeader" class="sub">
+        {{ options.subHeader }}
+      </span>
     </div>
     <div class="modal-content">
-      {{ options.message }}
+      <ng-container *ngIf="options.message">
+        {{ options.message }}
+      </ng-container>
+      <ng-container *ngIf="options.inputs">
+        <div
+          class="input-group"
+          *ngFor="let input of options.inputs"
+          [class.is-half]="input.isHalf"
+        >
+          <div *ngIf="input.label" class="label">{{ input.label }}</div>
+          <app-input
+            [type]="input.type"
+            [placeholder]="input.placeholder"
+            [value]="input.value"
+          >
+          </app-input>
+        </div>
+      </ng-container>
     </div>
     <div class="modal-actions">
       <ng-container *ngFor="let button of options.buttons">

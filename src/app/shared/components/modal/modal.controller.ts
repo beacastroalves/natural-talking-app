@@ -1,5 +1,14 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
+import { InputType, InputValue } from "../input/input.component";
+
+export interface ModalInput {
+  type: InputType;
+  placeholder?: string;
+  value?: InputValue;
+  isHalf?: boolean;
+  label?: string;
+}
 
 export interface ModalButton {
   text: string;
@@ -9,7 +18,9 @@ export interface ModalButton {
 
 interface ModalOptions {
   header: string;
-  message: string;
+  subHeader?: string;
+  inputs?: ModalInput[];
+  message?: string;
   buttons: (ModalButton | string)[];
 }
 

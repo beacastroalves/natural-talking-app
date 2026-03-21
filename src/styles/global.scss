@@ -55,7 +55,6 @@ app-button {
     &.btn-clear {
       background-color: unset;
       color: var(--app-color-primary);
-      text-transform: uppercase;
 
       &:hover {
         color: var(--app-color-primary-tint);
@@ -131,6 +130,7 @@ app-input {
 
     &:focus {
       outline: 2px solid var(--app-color-primary);
+      box-shadow: unset;
     }
   }
 }

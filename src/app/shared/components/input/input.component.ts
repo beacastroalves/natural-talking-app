@@ -8,7 +8,9 @@ import {
   ViewChild
 } from "@angular/core";
 
+export type InputType = 'text' | 'password' | 'number' | 'datetime-local';
 export type InputValue = string | number;
+
 
 @Component({
   selector: 'app-input',
@@ -17,9 +19,9 @@ export type InputValue = string | number;
 })
 export class InputComponent implements AfterViewInit {
   @ViewChild('inputRef') inputRef!: ElementRef<HTMLInputElement>;
-  @Input() type: 'text' | 'password' | 'number' | 'datetime-local' = 'text';
-  @Input() placeholder: string = '';
-  @Input() value: InputValue = '';
+  @Input() type: InputType = 'text';
+  @Input() placeholder? = '';
+  @Input() value?: InputValue = '';
   @Input() attributes: { [key: string ]: string | number } = {};
   @Output() changed = new EventEmitter<InputValue>();
 
