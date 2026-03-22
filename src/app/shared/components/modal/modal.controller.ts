@@ -1,6 +1,8 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
-import { InputType, InputValue } from "../input/input.component";
+import { InputAttributes, InputType, InputValue } from "../input/input.component";
+
+type ModalResults = string[];
 
 export interface ModalInput {
   type: InputType;
@@ -8,12 +10,13 @@ export interface ModalInput {
   value?: InputValue;
   isHalf?: boolean;
   label?: string;
+  attributes?: InputAttributes;
 }
 
 export interface ModalButton {
   text: string;
   role?: 'cancel' | 'destructive';
-  handler?: () => void;
+  handler?: (results: ModalResults) => void;
 }
 
 interface ModalOptions {
@@ -26,15 +29,29 @@ interface ModalOptions {
 
 @Injectable({ providedIn: 'root' })
 export class ModalController {
-  private subject = new BehaviorSubject<ModalOptions | null>(null);
+  private subjectOptions = new BehaviorSubject<ModalOptions | null>(null);
+  private subjectResults = new BehaviorSubject<ModalResults>([]);
 
-  options$ = this.subject.asObservable();
+  options$ = this.subjectOptions.asObservable();
+
+  results: ModalResults = [];
 
   present(options: ModalOptions) {
-    this.subject.next(options);
+    const results: ModalResults = [];
+
+    if (options.inputs) {
+      options.inputs.forEach((input, index) => {
+        results[index] = `${input.value ?? ''}`;
+      });
+    }
+
+    this.results = results;
+
+    this.subjectOptions.next(options);
   }
 
   dismiss() {
-    this.subject.next(null);
+    this.subjectOptions.next(null);
+    this.results = [];
   }
 }

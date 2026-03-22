@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { ModalButton, ModalController } from "./modal.controller";
+import { InputValue } from "../input/input.component";
 
 @Component({
   selector: 'app-modal',
@@ -11,9 +12,13 @@ export class ModalComponent {
 
   constructor(private modalCtrl: ModalController) { }
 
+  onInputChanged(value: InputValue, index: number) {
+    this.modalCtrl.results[index] = `${value}`;
+  }
+
   dismiss(button?: ModalButton) {
     if (button?.handler) {
-      button.handler();
+      button.handler(this.modalCtrl.results);
     }
 
     this.modalCtrl.dismiss();

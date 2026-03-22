@@ -16,7 +16,7 @@
       <ng-container *ngIf="options.inputs">
         <div
           class="input-group"
-          *ngFor="let input of options.inputs"
+          *ngFor="let input of options.inputs; let i = index"
           [class.is-half]="input.isHalf"
         >
           <div *ngIf="input.label" class="label">{{ input.label }}</div>
@@ -24,6 +24,8 @@
             [type]="input.type"
             [placeholder]="input.placeholder"
             [value]="input.value"
+            [attributes]="input.attributes"
+            (changed)="onInputChanged($event, i)"
           >
           </app-input>
         </div>

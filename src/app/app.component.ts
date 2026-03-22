@@ -3,6 +3,7 @@ import { InputValue } from './shared/components/input/input.component';
 import { SelectItem } from './shared/components/select/select.component';
 import { LoadingController } from './shared/components/loading/loading.controller';
 import { ModalController } from './shared/components/modal/modal.controller';
+import { max } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -238,11 +239,19 @@ export class AppComponent {
           placeholder: 'Initial',
           label: 'Progress (hours)',
           isHalf: true,
+          attributes: {
+            min: 0,
+            max: 2
+          }
         },
         {
           type: 'number',
           placeholder: 'Total',
           isHalf: true,
+          attributes: {
+            min: 0,
+            max: 4,
+          }
         }
       ],
       buttons: [
@@ -252,8 +261,8 @@ export class AppComponent {
         },
         {
           text: 'Save',
-          handler: () => {
-            console.log('Create fruit');
+          handler: results => {
+            console.log(results);
           }
         }
       ]
@@ -286,8 +295,12 @@ export class AppComponent {
         },
         {
           text: isEdit ? 'Save' : 'Create',
-          handler: () => {
-            console.log('Saved sucess')
+          handler: ([title, dateHour, meetCode]) => {
+            console.log({
+              title,
+              dateHour,
+              meetCode
+            });
           }
         }
       ]

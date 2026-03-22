@@ -10,7 +10,7 @@ import {
 
 export type InputType = 'text' | 'password' | 'number' | 'datetime-local';
 export type InputValue = string | number;
-
+export type InputAttributes = { [key: string]: string | number };
 
 @Component({
   selector: 'app-input',
@@ -22,12 +22,16 @@ export class InputComponent implements AfterViewInit {
   @Input() type: InputType = 'text';
   @Input() placeholder? = '';
   @Input() value?: InputValue = '';
-  @Input() attributes: { [key: string ]: string | number } = {};
+  @Input() attributes?: InputAttributes = {};
   @Output() changed = new EventEmitter<InputValue>();
 
   ngAfterViewInit() {
+    if (!this.attributes) {
+      return;
+    }
+
     Object.keys(this.attributes).forEach(key =>
-      this.inputRef.nativeElement.setAttribute(key, `${this.attributes[key]}`)
+      this.inputRef.nativeElement.setAttribute(key, `${this.attributes![key]}`)
     );
   }
 
