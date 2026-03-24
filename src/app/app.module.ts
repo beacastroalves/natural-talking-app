@@ -5,6 +5,8 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { SharedModule } from './shared/shared.module';
 import { ExamplesPage } from './pages/examples/examples.page';
+import { NgIconsModule, provideNgIconsConfig } from '@ng-icons/core';
+import { ionExitOutline, ionPersonCircleOutline } from '@ng-icons/ionicons';
 
 @NgModule({
   declarations: [
@@ -14,9 +16,18 @@ import { ExamplesPage } from './pages/examples/examples.page';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    SharedModule
+    SharedModule,
+    NgIconsModule.withIcons({
+      ionPersonCircleOutline,
+      ionExitOutline
+    })
   ],
-  providers: [],
+  providers: [
+    provideNgIconsConfig({
+      size: '24px',
+      color: 'var(--app-color-dark)'
+    })
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
