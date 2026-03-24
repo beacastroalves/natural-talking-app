@@ -1,0 +1,121 @@
+<div class="components">
+  <div class="component">
+    <div class="title">Buttons - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <app-button>Login</app-button>
+        <app-button fill="outline">New class</app-button>
+        <app-button fill="clear">Edit</app-button>
+        <app-button color="danger">Delete</app-button>
+        <app-button fill="outline" color="danger">Delete</app-button>
+      </div>
+      <div class="example">
+        <app-button [disabled]="true">Login</app-button>
+        <app-button fill="outline" [disabled]="true">New class</app-button>
+        <app-button fill="clear" [disabled]="true">Edit</app-button>
+        <app-button color="danger" [disabled]="true">Delete</app-button>
+      </div>
+
+      <div class="example">
+        <app-button fill="outline" expand='block'>No</app-button>
+        <app-button expand='block'>Yes</app-button>
+      </div>
+    </div>
+  </div>
+  <div class="component">
+    <div class="title">Input - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <app-input type="text" placeholder="Your name"></app-input>
+        <app-input type="password" placeholder="Your password"></app-input>
+        <app-input type="number" placeholder="Total hours"></app-input>
+        <app-input type="datetime-local"></app-input>
+      </div>
+      <div class="example">
+        <app-input type="text" placeholder="Your name" value="John Doe"></app-input>
+        <app-input type="password" placeholder="Your password" value="secret"></app-input>
+        <app-input type="number" placeholder="Total hours" value="30"></app-input>
+        <app-input type="datetime-local" value="2026-08-10T12:00"></app-input>
+      </div>
+      <div class="example">
+        <app-input type="text" placeholder="Your name" (changed)="onInputChanged($event)"></app-input>
+        <app-input type="password" placeholder="Your password"></app-input>
+        <app-input type="number" placeholder="Total hours" [attributes]="fieldTotalHoursAttributes"></app-input>
+        <app-input type="datetime-local"></app-input>
+      </div>
+      <div class="example">
+        <app-input
+          *ngFor="let myField of myFields"
+          [type]="myField.type"
+          [placeholder]="myField.placeholder"
+          [value]="myField.value"
+          [attributes]="myField.attributes"
+        ></app-input>
+      </div>
+    </div>
+  </div>
+  <div class="component">
+    <div class="title">Select - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <select>
+          <option>Pineapple</option>
+          <option>Apple</option>
+          <option>Strawberry</option>
+          <option>Grape</option>
+          <option>Kiwi</option>
+        </select>
+        <select>
+          <option
+            *ngFor="let myOption of myOptions; let i = index"
+          >
+            {{ i + 1 }} - {{ myOption.text }}
+          </option>
+        </select>
+      </div>
+      <div class="example">
+        <app-select [items]="myOptions2"></app-select>
+        <app-select [items]="myOptions3"></app-select>
+      </div>
+      <div class="example">
+        <app-select [items]="myOptions2" selected="student01" (changed)="onSelectOneChanged($event)"></app-select>
+        <app-select [items]="myOptions3" selected="student03" (changed)="onSelectTwoChanged($event)"></app-select>
+      </div>
+      <div class="example">
+        <app-select [items]="studentsConverted" (changed)="onStudentChanged($event)"></app-select>
+      </div>
+    </div>
+  </div>
+
+  <div class="component">
+    <div class="title">Loading - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <app-button (click)="onClickToLoading()">Show Loading</app-button>
+        <app-button (click)="onClickToLoadingError()">Show Loading Error</app-button>
+        <app-loading></app-loading>
+      </div>
+    </div>
+  </div>
+
+  <div class="component">
+    <div class="title">Modal - Examples</div>
+    <div class="examples">
+      <div class="example">
+        <app-button (click)="onClickToModal()">Show Modal</app-button>
+        <app-button (click)="onClickToModal2()">Show Modal 2</app-button>
+        <app-button (click)="onClickToModal3()">Show Modal 3</app-button>
+        <app-modal></app-modal>
+      </div>
+      <div class="example">
+        <app-button (click)="onClickToModalStudent()">New student</app-button>
+        <app-button (click)="onClickToModalStudent(true)">Edit student</app-button>
+      </div>
+      <div class="example">
+        <app-button (click)="onClickToModalStudentInfo()">Edit student Info</app-button>
+        <app-button (click)="onClickToModalClass()">New Class Info</app-button>
+        <app-button (click)="onClickToModalClass(true)">Edit Class Info</app-button>
+      </div>
+    </div>
+  </div>
+</div>

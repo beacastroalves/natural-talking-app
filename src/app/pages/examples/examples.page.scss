@@ -1,0 +1,32 @@
+@mixin flex-col($gap-amount) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-amount;
+}
+
+.components {
+  @include flex-col(0);
+
+  .component {
+    @include flex-col(8px);
+
+    .title {
+      font-size: 24px;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--app-border-color);
+    }
+
+    .examples {
+      @include flex-col(8px);
+      padding: 16px;
+      border-bottom: 1px solid var(--app-border-color);
+
+      .example {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    }
+  }
+}
